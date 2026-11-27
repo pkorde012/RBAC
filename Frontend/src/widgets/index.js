@@ -1,0 +1,117 @@
+import {
+  AiWeeklySummaryWidget,
+  BudgetBurnTop5Widget,
+  MilestoneForecastWidget,
+  OpenRisksWidget,
+  SlipPredictionWidget,
+  Top5RisksWidget,
+  UtilisationByTeamWidget,
+} from './org/PmoExecWidgets';
+import {
+  BenchWidget,
+  BudgetOverrunsWidget,
+  OpenStaffingRequestsWidget,
+  OverAllocatedWidget,
+  RevenueVsCostWidget,
+  TimesheetsPendingWidget,
+  UnbilledHoursWidget,
+  UpcomingLeaveWidget,
+} from './org/FinanceResourceWidgets';
+import { MentionsWidget, MyProjectsWidget, MyTasksTodayWidget } from './org/MemberWidgets';
+import {
+  BillingStatusWidget,
+  IntegrationsStatusWidget,
+  OrgHealthSummaryWidget,
+  PendingInvitesWidget,
+  PortfolioRagWidget,
+  RecentAuditEventsWidget,
+  SeatsVsPlanWidget,
+  SecurityAlertsWidget,
+} from './org/OwnerAdminWidgets';
+import {
+  AiActionsWaitingWidget,
+  BlockersWidget,
+  BudgetVsActualWidget,
+  DelayPredictionWidget,
+  ProjectHealthWidget,
+  SprintBoardWidget,
+  SprintBurndownWidget,
+  StandupSummaryWidget,
+  TeamWorkloadWidget,
+  TimesheetsToApproveWidget,
+} from './project/PmLeadWidgets';
+import {
+  BacklogHealthWidget,
+  MyFocusTodayWidget,
+  MySprintTasksWidget,
+  PrsAwaitingReviewWidget,
+  ReleaseScopeWidget,
+  StakeholderFeedbackWidget,
+  TimeLoggedThisWeekWidget,
+} from './project/PoContributorWidgets';
+import {
+  BugsBySeverityWidget,
+  LatestStatusReportWidget,
+  MilestonesWidget,
+  ProjectOverviewWidget,
+  StoriesReadyForTestingWidget,
+  TestRunsInProgressWidget,
+} from './project/QaViewerWidgets';
+
+/**
+ * 1:1 component map covering all 26 org widget keys and 23 project widget keys (§5.3 & §7).
+ */
+export const WIDGET_COMPONENTS = {
+  // Org registry (26)
+  orgHealth: OrgHealthSummaryWidget,
+  seatsVsPlan: SeatsVsPlanWidget,
+  billingStatus: BillingStatusWidget,
+  securityAlerts: SecurityAlertsWidget,
+  portfolioRag: PortfolioRagWidget,
+  pendingInvites: PendingInvitesWidget,
+  integrationsStatus: IntegrationsStatusWidget,
+  recentAuditEvents: RecentAuditEventsWidget,
+  slipPrediction: SlipPredictionWidget,
+  utilisationByTeam: UtilisationByTeamWidget,
+  openRisks: OpenRisksWidget,
+  budgetBurnTop5: BudgetBurnTop5Widget,
+  top5Risks: Top5RisksWidget,
+  milestoneForecast: MilestoneForecastWidget,
+  aiWeeklySummary: AiWeeklySummaryWidget,
+  revenueVsCost: RevenueVsCostWidget,
+  unbilledHours: UnbilledHoursWidget,
+  timesheetsPending: TimesheetsPendingWidget,
+  budgetOverruns: BudgetOverrunsWidget,
+  bench: BenchWidget,
+  overAllocated: OverAllocatedWidget,
+  upcomingLeave: UpcomingLeaveWidget,
+  openStaffingRequests: OpenStaffingRequestsWidget,
+  myTasksToday: MyTasksTodayWidget,
+  myProjects: MyProjectsWidget,
+  mentions: MentionsWidget,
+
+  // Project registry (23)
+  projectHealth: ProjectHealthWidget,
+  delayPrediction: DelayPredictionWidget,
+  sprintBurndown: SprintBurndownWidget,
+  blockers: BlockersWidget,
+  aiActionsWaiting: AiActionsWaitingWidget,
+  budgetVsActual: BudgetVsActualWidget,
+  sprintBoard: SprintBoardWidget,
+  teamWorkload: TeamWorkloadWidget,
+  standupSummary: StandupSummaryWidget,
+  timesheetsToApprove: TimesheetsToApproveWidget,
+  backlogHealth: BacklogHealthWidget,
+  releaseScope: ReleaseScopeWidget,
+  stakeholderFeedback: StakeholderFeedbackWidget,
+  myFocusToday: MyFocusTodayWidget,
+  mySprintTasks: MySprintTasksWidget,
+  prsAwaitingReview: PrsAwaitingReviewWidget,
+  timeLoggedThisWeek: TimeLoggedThisWeekWidget,
+  testRunsInProgress: TestRunsInProgressWidget,
+  bugsBySeverity: BugsBySeverityWidget,
+  storiesReadyForTesting: StoriesReadyForTestingWidget,
+  projectOverview: ProjectOverviewWidget,
+  milestones: MilestonesWidget,
+  latestStatusReport: LatestStatusReportWidget,
+};

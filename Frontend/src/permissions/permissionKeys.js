@@ -1,0 +1,98 @@
+/**
+ * Complete PLAN IQ RBAC permission catalogue (§5.4 org-level + §5.5 project-level, 70 permissions).
+ * Used as UI metadata for Admin -> Roles (P2-03) and type-safe route/button keys.
+ * Note: Client-side code never computes user access from this catalogue; effective grants come
+ * exclusively from GET /me/permissions.
+ */
+
+export const SCOPES = [
+  { value: 'none', label: 'None' },
+  { value: 'own', label: 'Own' },
+  { value: 'project', label: 'Project' },
+  { value: 'all', label: 'All' },
+  { value: 'read', label: 'Read' },
+  { value: 'appr', label: 'Approve' },
+  { value: 'agg', label: 'Aggregated' },
+  { value: 'clientVisible', label: 'Client-visible' },
+];
+
+export const ORG_PERMISSION_CATALOGUE = [
+  { key: 'org.settings.edit', module: 'Organisation', description: 'Change org name, logo, timezone, working days, holidays', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'org.delete', module: 'Organisation', description: 'Delete the organisation (30-day recovery window)', allowedScopes: ['none', 'all'], restrictedFromCustom: true },
+  { key: 'org.owner.transfer', module: 'Organisation', description: 'Make someone else Owner', allowedScopes: ['none', 'all'], restrictedFromCustom: true },
+  { key: 'billing.manage', module: 'Billing', description: 'Change plan, seats, payment method, download invoices', allowedScopes: ['none', 'read', 'all'], restrictedFromCustom: true },
+  { key: 'members.invite', module: 'People', description: 'Invite internal users to the organisation', allowedScopes: ['none', 'all'] },
+  { key: 'members.deactivate', module: 'People', description: 'Deactivate or reactivate a user', allowedScopes: ['none', 'all'] },
+  { key: 'roles.assign.org', module: 'Roles', description: "Change a user's org role", allowedScopes: ['none', 'all'] },
+  { key: 'roles.custom.manage', module: 'Roles', description: 'Create, edit, delete custom roles', allowedScopes: ['none', 'all'] },
+  { key: 'security.manage', module: 'Security', description: 'SSO, password policy, 2FA enforcement, IP allow-list, session length, data retention', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'audit.view', module: 'Audit', description: 'Search and export the audit log', allowedScopes: ['none', 'project', 'all'] },
+  { key: 'integrations.org.manage', module: 'Integrations', description: 'Connect org-wide tools (Slack workspace, GitHub org, SSO)', allowedScopes: ['none', 'all'] },
+  { key: 'ai.org.policy', module: 'AI Agents', description: 'Set maximum AI autonomy level org-wide; turn agents on or off', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'portfolio.view', module: 'Portfolio', description: 'See the portfolio grid of all projects', allowedScopes: ['none', 'own', 'read', 'all'] },
+  { key: 'portfolio.manage', module: 'Portfolio', description: 'Create portfolios, group projects, set portfolio owners', allowedScopes: ['none', 'all'] },
+  { key: 'project.create', module: 'Projects', description: 'Create a new project (creator becomes its PM)', allowedScopes: ['none', 'all'] },
+  { key: 'project.delete', module: 'Projects', description: 'Delete a project (soft delete, 30-day restore)', allowedScopes: ['none', 'all'] },
+  { key: 'project.archive', module: 'Projects', description: 'Archive or unarchive a project', allowedScopes: ['none', 'all'] },
+  { key: 'people.directory.view', module: 'People', description: 'See the list of all users in the org', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'people.skills.edit', module: 'People', description: "Edit anyone's skills, grade, cost centre", allowedScopes: ['none', 'own', 'all'] },
+  { key: 'resources.view', module: 'Resources', description: 'See availability and allocation of everyone', allowedScopes: ['none', 'agg', 'all'] },
+  { key: 'resources.allocate', module: 'Resources', description: 'Allocate people to projects (% per week)', allowedScopes: ['none', 'all'] },
+  { key: 'rates.view', module: 'Finance', description: 'See cost rate and billing rate per person', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'rates.edit', module: 'Finance', description: 'Set cost and billing rates', allowedScopes: ['none', 'all'] },
+  { key: 'budget.edit', module: 'Finance', description: 'Set or change project budgets', allowedScopes: ['none', 'all'] },
+  { key: 'timesheets.view.all', module: 'Timesheets', description: "See every person's timesheet", allowedScopes: ['none', 'own', 'read', 'agg', 'all'] },
+  { key: 'timesheets.lock', module: 'Timesheets', description: 'Lock a period so no more edits are possible', allowedScopes: ['none', 'all'] },
+  { key: 'invoices.manage', module: 'Finance', description: 'Create invoices from billable time, mark paid', allowedScopes: ['none', 'all'] },
+  { key: 'reports.portfolio', module: 'Reports', description: 'Open portfolio, utilisation and profitability reports', allowedScopes: ['none', 'read', 'all'] },
+  { key: 'reports.schedule', module: 'Reports', description: 'Schedule reports to be emailed', allowedScopes: ['none', 'own', 'all'] },
+  { key: 'data.export.org', module: 'Data', description: 'Export all org data (CSV/JSON)', allowedScopes: ['none', 'all'] },
+  { key: 'teamhealth.view.org', module: 'Team Health', description: 'Org-wide team health trends', allowedScopes: ['none', 'agg', 'all'] },
+];
+
+export const PROJECT_PERMISSION_CATALOGUE = [
+  { key: 'project.settings.edit', module: 'Settings', description: 'Name, dates, workflow statuses, custom fields, methodology', allowedScopes: ['none', 'project'] },
+  { key: 'project.members.manage', module: 'Members', description: 'Add or remove members, change their project role', allowedScopes: ['none', 'project'] },
+  { key: 'project.invite.external', module: 'Members', description: 'Invite Clients and Guests to this project', allowedScopes: ['none', 'project'] },
+  { key: 'project.overview.view', module: 'Overview', description: 'Project overview page, health, milestones', allowedScopes: ['none', 'clientVisible', 'project'] },
+  { key: 'epic.manage', module: 'Backlog', description: 'Create, edit, delete epics', allowedScopes: ['none', 'project'] },
+  { key: 'story.create', module: 'Stories', description: 'Create stories and tasks (or submit requests for clients)', allowedScopes: ['none', 'project'] },
+  { key: 'story.edit', module: 'Stories', description: 'Edit title, description, fields', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'story.delete', module: 'Stories', description: 'Delete stories or tasks (moved to trash for 30 days)', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'story.view', module: 'Stories', description: 'See stories and tasks', allowedScopes: ['none', 'own', 'clientVisible', 'read', 'project'] },
+  { key: 'story.assign', module: 'Stories', description: 'Assign or reassign work', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'story.status.change', module: 'Board', description: 'Move cards on the board', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'backlog.prioritise', module: 'Backlog', description: 'Reorder backlog, set priority', allowedScopes: ['none', 'project'] },
+  { key: 'acceptance.edit', module: 'Backlog', description: 'Write acceptance criteria', allowedScopes: ['none', 'read', 'project'] },
+  { key: 'sprint.manage', module: 'Sprints', description: 'Create, start, close sprints; move items in and out', allowedScopes: ['none', 'project'] },
+  { key: 'release.manage', module: 'Releases', description: 'Create releases and milestones, set dates', allowedScopes: ['none', 'project'] },
+  { key: 'deliverable.approve', module: 'Deliverables', description: 'Approve or reject a deliverable or milestone', allowedScopes: ['none', 'clientVisible', 'appr', 'project'] },
+  { key: 'comment.create', module: 'Collaboration', description: 'Comment on items', allowedScopes: ['none', 'own', 'clientVisible', 'project'] },
+  { key: 'comment.internal.view', module: 'Collaboration', description: 'See internal-only comments', allowedScopes: ['none', 'project'] },
+  { key: 'file.upload', module: 'Files', description: 'Upload files', allowedScopes: ['none', 'own', 'clientVisible', 'project'] },
+  { key: 'file.delete', module: 'Files', description: 'Delete files', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'test.manage', module: 'QA', description: 'Test cases, test runs, test plans', allowedScopes: ['none', 'read', 'project'] },
+  { key: 'bug.manage', module: 'QA', description: 'Create, edit, close bugs', allowedScopes: ['none', 'own', 'read', 'project'] },
+  { key: 'time.log', module: 'Time', description: 'Log own time on this project', allowedScopes: ['none', 'project'] },
+  { key: 'time.view.project', module: 'Time', description: 'See time logged on this project', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'time.approve', module: 'Time', description: 'Approve or reject timesheets for this project', allowedScopes: ['none', 'appr', 'project'] },
+  { key: 'budget.view.project', module: 'Budget', description: 'See project budget, spend and forecast as totals', allowedScopes: ['none', 'read', 'project'] },
+  { key: 'resources.request', module: 'Resources', description: 'Request a person or skill for this project', allowedScopes: ['none', 'project'] },
+  { key: 'client.portal.configure', module: 'Client Portal', description: 'Choose what clients see and branding of the portal', allowedScopes: ['none', 'project'] },
+  { key: 'status.report.publish', module: 'Reports', description: 'Generate, edit and send status reports', allowedScopes: ['none', 'read', 'project'] },
+  { key: 'risk.manage', module: 'Risks (RAID)', description: 'Risks, issues, assumptions, dependencies', allowedScopes: ['none', 'own', 'read', 'project'] },
+  { key: 'integrations.project.manage', module: 'Integrations', description: 'Link repo, Slack channel, Teams channel to this project', allowedScopes: ['none', 'project'] },
+  { key: 'data.export.project', module: 'Data', description: 'Export project data', allowedScopes: ['none', 'clientVisible', 'project'] },
+  { key: 'ai.copilot.use', module: 'AI Agents', description: 'Use the role copilot and Ask your project', allowedScopes: ['none', 'read', 'clientVisible', 'project'] },
+  { key: 'ai.autonomy.set', module: 'AI Agents', description: 'Set autonomy level per agent for this project (cannot exceed org cap)', allowedScopes: ['none', 'project'] },
+  { key: 'ai.action.approve', module: 'AI Agents', description: 'Approve or reject a pending AI action', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'ai.action.undo', module: 'AI Agents', description: 'Undo an AI action', allowedScopes: ['none', 'own', 'project'] },
+  { key: 'ai.log.view', module: 'AI Agents', description: 'See the agent activity log', allowedScopes: ['none', 'own', 'read', 'project'] },
+  { key: 'prediction.view', module: 'Insights', description: 'See delay predictions and reasons', allowedScopes: ['none', 'clientVisible', 'project'] },
+  { key: 'teamhealth.view.project', module: 'Team Health', description: 'Team health signals for this project', allowedScopes: ['none', 'own', 'agg', 'project'] },
+];
+
+export const ALL_PERMISSION_KEYS = [
+  ...ORG_PERMISSION_CATALOGUE,
+  ...PROJECT_PERMISSION_CATALOGUE,
+];
