@@ -19,6 +19,14 @@ function guard(permission, element, requireRead = false) {
 
 export const router = createBrowserRouter([
   {
+    path: '/',
+    element: (
+      <Suspense fallback={<PageSkeleton />}>
+        <Pages.LandingPage />
+      </Suspense>
+    ),
+  },
+  {
     path: '/login',
     element: (
       <Suspense fallback={<PageSkeleton />}>
@@ -37,10 +45,8 @@ export const router = createBrowserRouter([
 
   // Internal User Shell
   {
-    path: '/',
     element: <ShellRouter requiredAccountType="internal" />,
     children: [
-      { index: true, element: <Navigate to="/home" replace /> },
       { path: 'home', element: guard(null, <Pages.HomePage />) },
       { path: 'my-work', element: guard(null, <Pages.MyWorkPage />) },
       { path: 'portfolio', element: guard('portfolio.view', <Pages.PortfolioPage />, true) },
@@ -128,8 +134,6 @@ export const router = createBrowserRouter([
           { path: '*', element: <NotFoundPage /> },
         ],
       },
-
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
 

@@ -1,5 +1,8 @@
 import { lazy } from 'react';
 
+export const LandingPage = lazy(() =>
+  import('@/Landing/Landing').then((m) => ({ default: m.LandingPage }))
+);
 export const LoginPage = lazy(() =>
   import('@/pages/auth/LoginPage').then((m) => ({ default: m.LoginPage }))
 );

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { LockKeyhole, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, LockKeyhole, ShieldCheck, Users } from 'lucide-react';
 import { Avatar, Badge, Banner, Button } from '@/components/common';
 import {
   APP_NAME,
@@ -32,6 +32,8 @@ const PROJECT_EMAILS = {
 export function LoginPage() {
   const { demoPersonas, login, switchDemoPersona, logoutReason } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectedPlan = searchParams.get('plan');
   const [email, setEmail] = useState('ananya@meridianfin.io');
   const [password, setPassword] = useState('demo-password');
   const [error, setError] = useState('');
@@ -105,21 +107,37 @@ export function LoginPage() {
             </div>
           </div>
 
-          <div className="hidden items-center gap-4 text-xs font-medium text-[var(--color-text-secondary)] md:flex">
-            <span className="inline-flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
-              16 system roles
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
-              5 isolated shells
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <LockKeyhole className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
-              Server-enforced §5.6 fields
-            </span>
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-4 text-xs font-medium text-[var(--color-text-secondary)] md:flex">
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
+                16 system roles
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
+                5 isolated shells
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <LockKeyhole className="h-3.5 w-3.5 text-[var(--color-brand)]" aria-hidden="true" />
+                Server-enforced §5.6 fields
+              </span>
+            </div>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Plans
+            </Link>
           </div>
         </header>
+
+        {selectedPlan ? (
+          <Banner variant="info" title={`Selected plan: ${selectedPlan}`}>
+            Sign in below with your workspace account or a demo role profile to continue on the{' '}
+            <span className="font-semibold capitalize">{selectedPlan}</span> tier.
+          </Banner>
+        ) : null}
 
         {logoutReason ? (
           <Banner variant="danger" title="Session terminated">
